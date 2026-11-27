@@ -102,9 +102,11 @@
    * 出題可能な問題が 0 件の場合は { error } を返す。
    * @param {Array} bank 問題配列
    * @param {string} difficulty 難易度
+   * @param {number} [count] 出題数。正の整数かつ有効件数未満のときのみ先頭から count 件に絞る。
+   *   undefined・有効件数以上・0 以下・非整数・非数値の場合は全件出題する(後方互換)
    * @param {function(): number} [rng]
    */
-  function createSession(bank, difficulty, rng) {
+  function createSession(bank, difficulty, count, rng) {
     var validator = resolveValidator();
     var seen = {};
     var valid = [];
@@ -118,7 +120,11 @@
     if (valid.length === 0) {
       return { error: '出題できる問題がありません。問題データを確認してください。' };
     }
-    var ordered = shuffle(valid, rng).map(function (q) {
+    var picked = shuffle(valid, rng);
+    if (typeof count === 'number' && Number.isInteger(count) && count > 0 && count < picked.length) {
+      picked = picked.slice(0, count);
+    }
+    var ordered = picked.map(function (q) {
       return presentQuestion(q, rng);
     });
     return buildState('normal', difficulty, ordered);

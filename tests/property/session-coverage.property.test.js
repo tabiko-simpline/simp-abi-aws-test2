@@ -69,7 +69,7 @@ describe("Property 1: Session は対象難易度の全問を重複なく出題�
         fc.integer(),
         (bank, difficulty, seed) => {
           const expectedIds = bank.filter((q) => q.difficulty === difficulty).map((q) => q.id);
-          const result = session.createSession(bank, difficulty, makeRng(seed));
+          const result = session.createSession(bank, difficulty, undefined, makeRng(seed));
 
           if (expectedIds.length === 0) {
             // 対象難易度が0問ならエラーが返る

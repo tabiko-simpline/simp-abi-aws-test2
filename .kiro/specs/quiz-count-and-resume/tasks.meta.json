@@ -1,0 +1,251 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 `createSession(bank, difficulty, count, rng)` に `count` 引数を追加する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687873544
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687884506
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688676921
+      }
+    ],
+    "2.1 `js/question-count.js` を新規作成する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687873638
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687885072
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688677118
+      }
+    ],
+    "3.1 純粋ロジック(`toSnapshot`、`serialize`、`parseAndValidate`、`restoreSession`)を実装する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687873730
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688690756
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688831614
+      }
+    ],
+    "3.2 I/O 層(`load`、`save`、`clear`)を実装する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687873813
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688839564
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688980898
+      }
+    ],
+    "4. Checkpoint - ロジック層の確認": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687873890
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691839226
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691866394
+      }
+    ],
+    "5.1 `js/ui/top-screen.js` を拡張する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687873961
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688997373
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691197756
+      }
+    ],
+    "5.2 `css/components.css` に Selector と Resume_Prompt のスタイルを追加する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687874028
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688997490
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691198531
+      }
+    ],
+    "6.1 `index.html` の `<script>` を更新する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687874211
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688997841
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691199157
+      }
+    ],
+    "7.1 出題数の反映と開始時の確認を配線する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687874325
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691202803
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691625849
+      }
+    ],
+    "7.2 解答・次へ・終了時の保存とクリアを配線する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687874456
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691632592
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691717501
+      }
+    ],
+    "7.3 起動時の復元フローを配線する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687874586
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691723898
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691833998
+      }
+    ],
+    "8. Final checkpoint - 全体の確認": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795687874695
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691874242
+      },
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795692046074
+      }
+    ],
+    "1. session.js に出題数引数を追加する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688676985
+      }
+    ],
+    "2. 出題数選択モジュール question-count.js を実装する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688677200
+      }
+    ],
+    "3. 進捗保存モジュール progress.js を実装する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795688980989
+      }
+    ],
+    "5. Top_Screen に Question_Count_Selector と Resume_Prompt を追加する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691198592
+      }
+    ],
+    "6. index.html に新規スクリプトを追加する": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691199258
+      }
+    ],
+    "7. main.js に保存・復元の配線を行う": [
+      {
+        "executionId": "eb62de0e-91b5-4ff3-b2de-af47a6052c6f",
+        "chatSessionId": "sess_8ea86a57-1b46-44d5-afcf-e2ea40676d42",
+        "timestamp": 1795691834089
+      }
+    ]
+  }
+}

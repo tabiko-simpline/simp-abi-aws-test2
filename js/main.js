@@ -17,11 +17,15 @@
   // 起動に必須なモジュール名(window.QuizApp.<name>)
   var REQUIRED_MODULES = [
     "validator", "scoring", "session", "storage", "history",
+    "questionCount", "progress",
     "focus", "topScreen", "quizScreen", "resultScreen",
   ];
 
   var GENERIC_ERROR_MESSAGE =
     "予期しないエラーが発生しました。トップへ戻ってやり直してください。";
+  var PROGRESS_SAVE_FAILED_MESSAGE = "進捗を保存できませんでした";
+  var PROGRESS_CLEAR_FAILED_MESSAGE = "保存済みの進捗を削除できませんでした";
+  var PROGRESS_INVALID_MESSAGE = "保存された進捗を読み込めなかったため、破棄しました";
   var HISTORY_SAVE_FAILED_MESSAGE = "履歴を保存できませんでした";
   var DATA_INVALID_PREFIX = "問題データに不正があります";
 
@@ -32,6 +36,7 @@
   var lastSession = null;    // 結果表示中の(finished な)SessionState
   var originalScore = null;  // 最初の通常 Session の calcScore(復習結果の比較表示用)
   var reviewError = null;    // 復習開始失敗の表示用
+  var sessionCount = null;   // 直近の通常 Session の Selected_Count(「もう一度」で再利用)
 
   function app() {
     return root.QuizApp || {};
@@ -132,7 +137,11 @@
     var hist = a.history.load();
     var records = hist.records || [];
     var errors = startupErrors.concat(extraErrors || []);
+    // 未完了の進捗を毎回再読込する(要件 4.1)。invalid 時は load 内でクリア済み
+    var prog = a.progress.load(bank.validQuestions);
+    var unfinished = prog && prog.status === "ok" ? prog.snapshot : null;
     a.topScreen.render({
+      unfinishedSnapshot: unfinished,
       doc: doc,
       loadFailed: false,
       errors: errors,
@@ -140,11 +149,50 @@
       summaries: a.history.summarize(records),
       recent: a.history.recent(records, 10),
       historyStatus: hist.status,
-      handlers: { onStart: guard(onStart), onClearHistory: guard(onClearHistory) },
+      questionCountOption: a.questionCount.load().option,
+      handlers: {
+        onStart: guard(onStart),
+        onClearHistory: guard(onClearHistory),
+        onSelectCount: guard(onSelectCount),
+        onResume: guard(onResume),
+        onStartOver: guard(onStartOver),
+      },
     });
     var statusEl = byId("app-status");
     if (statusEl) statusEl.textContent = "";
     showScreen("top-screen", true);
+    // 検証失敗で破棄した場合の通知(要件 6.12)。通知領域のクリア後に表示する
+    if (prog && prog.status === "invalid") showStatus(PROGRESS_INVALID_MESSAGE);
+  }
+
+  /** 保存済みの進捗から Session を復元して Quiz を表示する(要件 4.6〜4.8) */
+  function onResume() {
+    var a = app();
+    var prog = a.progress.load(bank.validQuestions);
+    if (!prog || prog.status !== "ok") {
+      renderTop();
+      return;
+    }
+    var restored = a.progress.restoreSession(prog.snapshot, bank.validQuestions);
+    if (!restored || restored.error) {
+      // 復元できない場合は Resume_Prompt を出さず通常の Top に戻す
+      a.progress.clear();
+      renderTop();
+      return;
+    }
+    state = restored;
+    sessionCount = restored.kind === "normal" ? restored.questions.length : null;
+    lastSession = null;
+    originalScore = null;
+    reviewError = null;
+    showQuiz();
+  }
+
+  /** 「最初から始める」: 進捗を破棄して Top を再描画する(要件 5.1) */
+  function onStartOver() {
+    var res = app().progress.clear();
+    renderTop();
+    if (res && res.ok === false) showStatus(PROGRESS_CLEAR_FAILED_MESSAGE);
   }
 
   /** 読み込み失敗時の Top 表示(開始ボタンはすべて無効) */
@@ -179,6 +227,7 @@
     lastSession = null;
     originalScore = null;
     reviewError = null;
+    sessionCount = null;
     renderTop();
   }
 
@@ -187,18 +236,49 @@
     renderTop();
   }
 
+  /** 出題数の選択を保存する。失敗してもクイズは継続する(要件 1.5) */
+  function onSelectCount(option) {
+    app().questionCount.save(option);
+  }
+
+  /** 難易度に属する有効な問題数 */
+  function availableCountFor(difficulty) {
+    return bank.validQuestions.filter(function (q) {
+      return q && q.difficulty === difficulty;
+    }).length;
+  }
+
+  /** 通常 Session を開始する(開始直後に進捗を保存する) */
+  function beginNormalSession(difficulty, count) {
+    var a = app();
+    var s = a.session.createSession(bank.validQuestions, difficulty, count);
+    if (s && s.error) return s;
+    state = s;
+    sessionCount = count;
+    lastSession = null;
+    originalScore = null;
+    reviewError = null;
+    return s;
+  }
+
+  function saveProgress() {
+    var res = app().progress.save(state);
+    if (res && res.ok === false) showStatus(PROGRESS_SAVE_FAILED_MESSAGE);
+  }
+
   function onStart(difficulty) {
     var a = app();
-    var s = a.session.createSession(bank.validQuestions, difficulty);
+    var option = a.questionCount.load().option;
+    var count = a.questionCount.resolveSelectedCount(option, availableCountFor(difficulty));
+    var s = beginNormalSession(difficulty, count);
     if (s && s.error) {
       renderTop([s.error]);
       return;
     }
-    state = s;
-    lastSession = null;
-    originalScore = null;
-    reviewError = null;
+    // 未完了の進捗は確認承認後(top-screen 側)にここへ来るため、破棄してから開始する
+    a.progress.clear();
     showQuiz();
+    saveProgress();
   }
 
   // ---- Quiz ----
@@ -217,11 +297,13 @@
   function onAnswer(displayIndex) {
     state = app().session.submitAnswer(state, displayIndex);
     app().quizScreen.render(state, quizHandlers(), { doc: doc });
+    saveProgress();
   }
 
   function onNext() {
     state = app().session.advance(state);
     app().quizScreen.render(state, quizHandlers(), { doc: doc });
+    saveProgress();
   }
 
   function onFinish() {
@@ -247,9 +329,21 @@
       saved = false;
     }
 
+    // 保存済みの進捗を削除する(失敗しても画面遷移は継続。要件 5.3, 5.6)
+    var cleared = true;
+    try {
+      var clearRes = a.progress.clear();
+      cleared = !(clearRes && clearRes.ok === false);
+    } catch (e) {
+      cleared = false;
+    }
+
     reviewError = null;
     showResult();
-    if (!saved) showStatus(HISTORY_SAVE_FAILED_MESSAGE);
+    var messages = [];
+    if (!saved) messages.push(HISTORY_SAVE_FAILED_MESSAGE);
+    if (!cleared) messages.push(PROGRESS_CLEAR_FAILED_MESSAGE);
+    if (messages.length > 0) showStatus(messages.join(" / "));
   }
 
   // ---- Result ----
@@ -272,17 +366,18 @@
   function onRetry() {
     // 復習結果からでも、同じ難易度の通常 Session を開始する
     var difficulty = lastSession.difficulty;
-    var s = app().session.createSession(bank.validQuestions, difficulty);
+    var count = sessionCount === null ? undefined : sessionCount;
+    var prevSession = lastSession;
+    var s = beginNormalSession(difficulty, count);
     if (s && s.error) {
+      state = prevSession;
+      lastSession = prevSession;
       reviewError = s.error;
       showResult();
       return;
     }
-    state = s;
-    lastSession = null;
-    originalScore = null;
-    reviewError = null;
     showQuiz();
+    saveProgress();
   }
 
   function onReview() {
@@ -296,6 +391,7 @@
     state = r;
     reviewError = null;
     showQuiz();
+    saveProgress();
   }
 
   // ---- 起動 ----

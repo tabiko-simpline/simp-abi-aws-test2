@@ -63,7 +63,7 @@ const makeRng = (seed) => {
 const sessionStateArb = fc
   .tuple(bankArb, fc.integer(), fc.nat(), fc.array(fc.integer({ min: 0, max: 3 }), { minLength: 5, maxLength: 5 }))
   .map(([bank, seed, skip, picks]) => {
-    let state = session.createSession(bank, "basic", makeRng(seed));
+    let state = session.createSession(bank, "basic", undefined, makeRng(seed));
     const steps = skip % state.questions.length; // 最終問題の手前までに限定し、現在問題は未解答にする
     for (let i = 0; i < steps; i++) {
       state = session.advance(session.submitAnswer(state, picks[i]));

@@ -78,11 +78,11 @@ describe("Property 2: 新規 Session は常に初期状態から始まる", () =
         fc.integer({ min: 0, max: 0xffffffff }),
         (bank, prevDifficulty, nextDifficulty, ops, fillAll, seed1, seed2) => {
           // 先行 Session(得点・回答履歴を持つ。finished も含む)
-          const initial = session.createSession(bank, prevDifficulty, seededRng(seed1));
+          const initial = session.createSession(bank, prevDifficulty, undefined, seededRng(seed1));
           const prev = applyOps(initial, ops, fillAll);
 
           // 新規 Session
-          const next = session.createSession(bank, nextDifficulty, seededRng(seed2));
+          const next = session.createSession(bank, nextDifficulty, undefined, seededRng(seed2));
 
           // 初期状態であること
           expect(next.error).toBeUndefined();

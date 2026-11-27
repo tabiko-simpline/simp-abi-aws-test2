@@ -66,7 +66,7 @@ describe("Property 3: 判定は表示順に依存せず正解インデックス�
         fc.integer({ min: 0, max: 0xffffffff }),
         fc.integer({ min: 0, max: 3 }),
         ({ difficulty, bank }, seed, displayIndex) => {
-          const s0 = session.createSession(bank, difficulty, makeRng(seed));
+          const s0 = session.createSession(bank, difficulty, undefined, makeRng(seed));
           expect(s0.error).toBeUndefined();
           expect(s0.questions.length).toBe(bank.length);
 

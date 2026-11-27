@@ -96,7 +96,7 @@ describe("Property 8: 復習ボタンの表示可否は誤答の有無と一致�
   it("通常 Session: canReview は誤答 1 件以上と一致し、wrongQuestions 件数は誤答数に等しい", () => {
     fc.assert(
       fc.property(bankArb, fc.integer(), planArb, ({ difficulty, bank }, seed, plan) => {
-        const created = session.createSession(bank, difficulty, makeRng(seed));
+        const created = session.createSession(bank, difficulty, undefined, makeRng(seed));
         expect(created.error).toBeUndefined();
         assertProperty(playToEnd(created, plan));
       }),
@@ -113,7 +113,7 @@ describe("Property 8: 復習ボタンの表示可否は誤答の有無と一致�
         planArb,
         ({ difficulty, bank }, seed, plan1, plan2) => {
           const rng = makeRng(seed);
-          const first = playToEnd(session.createSession(bank, difficulty, rng), plan1);
+          const first = playToEnd(session.createSession(bank, difficulty, undefined, rng), plan1);
           // 誤答が無ければ復習 Session は作れない(canReview が false)
           if (!session.canReview(first)) {
             expect(session.createReviewSession(first, rng).error).toBeDefined();
@@ -133,14 +133,14 @@ describe("Property 8: 復習ボタンの表示可否は誤答の有無と一致�
     fc.assert(
       fc.property(bankArb, fc.integer(), ({ difficulty, bank }, seed) => {
         const picks = new Array(10).fill(0);
-        const ok = playToEnd(session.createSession(bank, difficulty, makeRng(seed)), {
+        const ok = playToEnd(session.createSession(bank, difficulty, undefined, makeRng(seed)), {
           mode: "allCorrect",
           picks,
         });
         expect(session.canReview(ok)).toBe(false);
         expect(session.wrongQuestions(ok).length).toBe(0);
 
-        const ng = playToEnd(session.createSession(bank, difficulty, makeRng(seed)), {
+        const ng = playToEnd(session.createSession(bank, difficulty, undefined, makeRng(seed)), {
           mode: "allWrong",
           picks,
         });

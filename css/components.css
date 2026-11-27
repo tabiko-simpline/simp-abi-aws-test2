@@ -270,3 +270,107 @@
   border-radius: var(--radius);
   min-width: 0;
 }
+
+/* ---------- 出題数セレクタ(Question_Count_Selector) ---------- */
+/* ---------- 出題数セレクタ(Question_Count_Selector) ---------- */
+.question-count {
+  min-width: 0;
+  margin-bottom: var(--space-3);
+}
+
+/* fieldset 自体を枠付きの flex コンテナにする(選択肢のラッパー要素は無い) */
+.question-count__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.question-count__legend {
+  padding: 0 var(--space-2);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* ラジオ + ラベルを 1 つのタップ領域(44px 以上)にまとめる */
+.question-count__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.question-count__option:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-accent);
+}
+
+/* 選択中は色に加えて枠の太さでも区別する */
+.question-count__option:has(input:checked) {
+  border-color: var(--color-accent);
+  border-width: 4px;
+  font-weight: 700;
+}
+
+/* キーボードフォーカスを既存ボタンと同じ表示にする */
+.question-count__option:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.question-count__input {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* ---------- 再開プロンプト(Resume_Prompt) ---------- */
+.resume-prompt {
+  min-width: 0;
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.resume-prompt > * + * {
+  margin-top: var(--space-2);
+}
+
+/* 進捗の概要リスト(難易度・種別・出題数・正答数) */
+.resume-prompt__info {
+  margin: 0;
+  padding-left: var(--space-4);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* 狭い画面ではボタンを横幅いっぱいにし、横スクロールを避ける */
+@media (max-width: 480px) {
+  .resume-prompt .button {
+    display: flex;
+    width: 100%;
+  }
+
+  .question-count__option {
+    flex: 1 1 100%;
+  }
+}

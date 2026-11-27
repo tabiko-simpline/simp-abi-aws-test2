@@ -125,7 +125,7 @@ describe("Property 9: Review_Session は直前の誤答のみで構成される"
         fc.integer({ min: 0, max: 0xffffffff }),
         (bank, flags1, flags2, seed) => {
           const rng = makeRng(seed);
-          const normal = session.createSession(bank.questions, bank.difficulty, rng);
+          const normal = session.createSession(bank.questions, bank.difficulty, undefined, rng);
           expect(normal.error).toBeUndefined();
           const done = playThrough(normal, flags1);
 
@@ -150,7 +150,7 @@ describe("Property 9: Review_Session は直前の誤答のみで構成される"
     fc.assert(
       fc.property(bankArb, fc.integer({ min: 0, max: 0xffffffff }), (bank, seed) => {
         const rng = makeRng(seed);
-        const normal = session.createSession(bank.questions, bank.difficulty, rng);
+        const normal = session.createSession(bank.questions, bank.difficulty, undefined, rng);
         const done = playThrough(normal, [true]);
         const result = session.createReviewSession(done, rng);
         expect(result.error).toBeTruthy();

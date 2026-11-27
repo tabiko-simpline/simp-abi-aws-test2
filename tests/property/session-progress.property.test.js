@@ -68,7 +68,7 @@ describe("Property 5: 進捗・正答数の整形が仕様形式に一致し範�
   it("(b) 任意の解答列で最後まで進めても、各問表示時の正答数が 0〜N-1 で整形形式に一致し、最終正答数が isCorrect の個数と一致する", () => {
     fc.assert(
       fc.property(scenarioArb, ({ bank, difficulty, seed, picks }) => {
-        let state = session.createSession(bank, difficulty, makeRng(seed));
+        let state = session.createSession(bank, difficulty, undefined, makeRng(seed));
         expect(state.error).toBeUndefined();
         const total = state.questions.length;
         expect(total).toBe(bank.length);
